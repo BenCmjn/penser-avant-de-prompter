@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche de lecture — CRAFT & 20 méthodes IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f2e9;
+    --paper-2:#efe9db;
+    --ink:#1c1813;
+    --ink-soft:#4a443a;
+    --line:#d8d0bf;
+    --accent:#cf3b1c;      /* vermilion */
+    --accent-2:#b3892f;    /* muted gold */
+    --teal:#1d6b62;
+    --star-on:#cf3b1c;
+    --star-off:#cdc3ad;
+  }
+  :root[data-theme="dark"]{
+    --paper:#15120c;
+    --paper-2:#1e1a12;
+    --ink:#ece3d1;
+    --ink-soft:#a89e89;
+    --line:#332d20;
+    --accent:#ff5c3c;
+    --accent-2:#d8aa46;
+    --teal:#3ba596;
+    --star-on:#ff5c3c;
+    --star-off:#473f2e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;
+    font-size:18px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(207,59,28,.05), transparent 38%),
+      radial-gradient(circle at 88% 82%, rgba(29,107,98,.05), transparent 42%);
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:56px 28px 90px}
+
+  /* ---------- header ---------- */
+  header{border-bottom:3px solid var(--ink);padding-bottom:30px;margin-bottom:14px}
+  .kicker{
+    font-family:"JetBrains Mono",monospace;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:18px;
+  }
+  h1{
+    font-family:"Fraunces",serif;
+    font-weight:600;font-size:clamp(38px,7vw,72px);
+    line-height:.96;letter-spacing:-.02em;
+    margin-bottom:18px;
+  }
+  h1 em{font-style:italic;color:var(--accent)}
+  .sub{font-size:19px;color:var(--ink-soft);max-width:60ch;font-style:italic}
+  .meta{
+    font-family:"JetBrains Mono",monospace;font-size:12px;
+    color:var(--ink-soft);margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 22px;
+  }
+  .meta span{display:inline-flex;gap:6px}
+  .meta b{color:var(--ink);font-weight:700}
+  .src-link{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 45%,transparent);transition:border-color .2s}
+  .src-link:hover{border-bottom-color:var(--accent)}
+  .sig-link{text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .2s}
+  .sig-link:hover{border-bottom-color:var(--accent)}
+
+  /* ---------- verdict ---------- */
+  .verdict{
+    margin:30px 0 8px;padding:22px 26px;
+    background:var(--ink);color:var(--paper);
+    border-radius:2px;position:relative;overflow:hidden;
+  }
+  .verdict::before{
+    content:"❝";position:absolute;top:-26px;right:14px;
+    font-family:"Fraunces",serif;font-size:140px;color:rgba(246,242,233,.07);
+  }
+  .verdict .vk{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-2);margin-bottom:10px}
+  .verdict p{font-size:19px;line-height:1.5}
+  .verdict p + p{margin-top:10px;color:#cabfa8;font-size:16px}
+
+  /* ---------- legend ---------- */
+  .legend{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;
+    margin:34px 0 10px;padding:16px 20px;
+    border:1px solid var(--line);border-radius:2px;background:var(--paper-2);
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--ink-soft);
+  }
+  .legend b{color:var(--ink)}
+  .legend .stars{color:var(--star-on);letter-spacing:1px}
+
+  /* ---------- section ---------- */
+  section{margin-top:58px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:6px}
+  .sec-num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);letter-spacing:.15em}
+  h2{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(26px,4.5vw,40px);letter-spacing:-.01em;line-height:1}
+  .sec-desc{color:var(--ink-soft);font-style:italic;margin:10px 0 26px;max-width:64ch}
+
+  /* ---------- CRAFT letters ---------- */
+  .craft-row{
+    display:grid;grid-template-columns:74px 1fr auto;gap:22px;align-items:start;
+    padding:22px 0;border-top:1px solid var(--line);
+  }
+  .craft-row:last-child{border-bottom:1px solid var(--line)}
+  .letter{
+    font-family:"Fraunces",serif;font-weight:600;font-size:60px;line-height:.8;
+    color:var(--accent);
+  }
+  .craft-body h3{font-family:"Fraunces",serif;font-weight:600;font-size:22px;margin-bottom:3px}
+  .craft-body .what{color:var(--ink-soft);font-size:16.5px}
+  .craft-body .why{margin-top:8px;font-size:15.5px}
+  .why b{color:var(--accent)}
+
+  /* ---------- method cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{
+    border:1px solid var(--line);border-radius:3px;background:var(--paper-2);
+    padding:20px 22px 18px;position:relative;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px -16px rgba(28,24,19,.45);border-color:var(--ink)}
+  .card .no{
+    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;
+    color:var(--accent-2);letter-spacing:.08em;
+  }
+  .card h3{font-family:"Fraunces",serif;font-weight:600;font-size:21px;line-height:1.05;margin:4px 0 7px}
+  .card .what{font-size:15.5px;color:var(--ink-soft);margin-bottom:9px}
+  .card .ex{
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.5;
+    color:var(--teal);background:rgba(29,107,98,.07);
+    border-left:2px solid var(--teal);padding:7px 10px;border-radius:0 3px 3px 0;margin-bottom:12px;
+  }
+  .card .why{font-size:14.5px;line-height:1.45}
+  .rate{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .stars{font-family:"JetBrains Mono",monospace;font-size:17px;letter-spacing:2px;color:var(--star-on)}
+  .stars .off{color:var(--star-off)}
+  .rate .tag{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--ink-soft);
+  }
+  .tag.hot{border-color:var(--accent);color:var(--accent)}
+  .tag.warm{border-color:var(--accent-2);color:var(--accent-2)}
+  .tag.cold{border-color:var(--line);color:var(--ink-soft)}
+
+  /* ---------- closing ---------- */
+  .closing{margin-top:64px;padding-top:30px;border-top:3px solid var(--ink)}
+  .closing h2{margin-bottom:16px}
+  .tldr{font-family:"Fraunces",serif;font-style:italic;font-size:clamp(22px,3.6vw,30px);line-height:1.25;max-width:30ch}
+  .tldr b{color:var(--accent);font-style:normal}
+  .howto{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .howto div{border:1px solid var(--line);border-radius:3px;padding:16px 18px;background:var(--paper-2)}
+  .howto h4{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
+  .howto p{font-size:15px;color:var(--ink-soft)}
+  footer{margin-top:48px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-soft);letter-spacing:.06em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* stagger reveal */
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.7,.3,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media(max-width:680px){
+    .grid,.howto{grid-template-columns:1fr}
+    .craft-row{grid-template-columns:54px 1fr;gap:16px}
+    .craft-row .stars-cell{grid-column:1 / -1}
+    .letter{font-size:48px}
+    body{font-size:17px}
+  }
+  @media print{
+    body{background:#fff;background-image:none}
+    .card:hover{transform:none;box-shadow:none}
+    .verdict{background:#fff;color:#000;border:1px solid #000}
+    .verdict p+p{color:#333}
+  }
+
+  /* ---------- sticky topbar : sommaire + thème ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    margin:0 -28px 26px;padding:9px 28px;
+    background:color-mix(in srgb, var(--paper) 84%, transparent);
+    -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+    border-bottom:1px solid var(--line);
+  }
+  .toc{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .toc a{
+    font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.03em;
+    text-decoration:none;color:var(--ink-soft);
+    padding:6px 11px;border-radius:99px;border:1px solid transparent;
+    transition:color .2s,border-color .2s,background .2s;
+  }
+  .toc a:hover{color:var(--ink);border-color:var(--line)}
+  .toc a.active{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  .toc .idx{color:var(--accent-2);margin-right:5px}
+  .theme-toggle{
+    font-family:"JetBrains Mono",monospace;font-size:12px;
+    display:inline-flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap;
+    background:transparent;color:var(--ink-soft);
+    border:1px solid var(--line);border-radius:99px;padding:6px 12px;
+    transition:color .2s,border-color .2s;
+  }
+  .theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+  .theme-toggle .ico{font-size:13px}
+  section,.closing{scroll-margin-top:62px}
+  :root[data-theme="dark"] .verdict{
+    background:#100d08;
+    color:var(--ink);
+    border:1px solid #4d4940;
+  }
+  @media(max-width:680px){
+    .topbar{margin:0 -28px 20px;padding:8px 18px}
+    .toc a{font-size:11px;padding:5px 9px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <nav class="toc" aria-label="Sommaire">
+      <a href="#sec-craft"><span class="idx">01</span>CRAFT</a>
+      <a href="#sec-fond"><span class="idx">02</span>Fondamentales</a>
+      <a href="#sec-adv"><span class="idx">03</span>Avancées</a>
+    </nav>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Basculer le thème">
+      <span class="ico">☾</span><span class="lbl">Dark</span>
+    </button>
+  </div>
+
+  <header class="reveal" style="animation-delay:.02s">
+    <div class="kicker">Fiche de lecture · Pensée &amp; IA</div>
+    <h1>Penser avant de <em>prompter</em></h1>
+    <p class="sub">Le framework CRAFT + 20 méthodes, triés par pertinence réelle pour bosser avec Claude — pas par hype.</p>
+    <div class="meta">
+      <span><b>Source</b> <a class="src-link" href="https://vkvideo.ru/video-23153413_456240424" target="_blank" rel="noopener">Vidéo « AI thinking » (VK)</a></span>
+      <span><b>Thèse</b> L'IA est un multiplicateur de ta pensée</span>
+      <span><b>Notes</b> Pertinence ★ = avis de Claude</span>
+    </div>
+  </header>
+
+  <div class="verdict reveal" style="animation-delay:.08s">
+    <div class="vk">Le verdict en une ligne</div>
+    <p>La skill de l'ère IA n'est pas le prompting — c'est la <strong>clarté de pensée sous complexité</strong>. L'IA donne toujours des réponses ; elle ne décide jamais ce qui compte. Ça, ça reste humain.</p>
+    <p>~80 % de la vidéo est du motivationnel ; ces 20 % d'actionnable valent le détour. Note : sur les modèles récents, l'assignation de rôle et les délimiteurs pèsent moins qu'avant ; le contexte, l'itération et la décomposition pèsent plus.</p>
+  </div>
+
+  <div class="legend reveal" style="animation-delay:.12s">
+    <span><b>Échelle de pertinence</b></span>
+    <span class="stars">★★★★★</span> incontournable
+    <span class="stars">★★★☆☆</span> utile, contextuel
+    <span class="stars">★★☆☆☆</span> daté / niche
+  </div>
+
+  <!-- ============ CRAFT ============ -->
+  <section id="sec-craft" class="reveal" style="animation-delay:.16s">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Le framework CRAFT</h2></div>
+    <p class="sec-desc">La structure de base : penser le problème <em>avant</em> de toucher au prompt. Cinq étapes, une par lettre.</p>
+
+    <div class="craft-row">
+      <div class="letter">C</div>
+      <div class="craft-body">
+        <h3>Clarify — clarifie le problème</h3>
+        <p class="what">Quoi exactement, pour qui, quel résultat visé. Une demande floue produit une réponse floue.</p>
+        <p class="why"><b>Pourquoi 5★</b> — le cœur de tout. Si ta pensée est confuse, je reflète la confusion ; si elle est structurée, je l'amplifie.</p>
+      </div>
+      <div class="stars-cell"><div class="stars">★★★★★</div></div>
+    </div>
+
+    <div class="craft-row">
+      <div class="letter">R</div>
+      <div class="craft-body">
+        <h3>Refine — définis l'output</h3>
+        <p class="what">Précise le format attendu : étapes, longueur, tableau, JSON, ton.</p>
+        <p class="why"><b>Pourquoi 4★</b> — contrôler le format = résultat directement exploitable, surtout pour ton code et tes automations.</p>
+      </div>
+      <div class="stars-cell"><div class="stars">★★★★<span class="off">★</span></div></div>
+    </div>
+
+    <div class="craft-row">
+      <div class="letter">A</div>
+      <div class="craft-body">
+        <h3>Assign — assigne un rôle</h3>
+        <p class="what">« Tu es un X spécialisé en Y. » Censé rendre la réponse plus pointue.</p>
+        <p class="why"><b>Pourquoi 2★</b> — survendu sur les modèles récents. Le rôle pèse beaucoup moins qu'avant ; un bon contexte fait le boulot.</p>
+      </div>
+      <div class="stars-cell"><div class="stars">★★<span class="off">★★★</span></div></div>
+    </div>
+
+    <div class="craft-row">
+      <div class="letter">F</div>
+      <div class="craft-body">
+        <h3>Feed — nourris le contexte</h3>
+        <p class="what">Public, contraintes, historique, fichiers, captures. Sans contexte, l'IA comble les trous au hasard.</p>
+        <p class="why"><b>Pourquoi 5★</b> — ~80 % du résultat. Screenshots + contraintes chiffrées (ex. ta poignée Metod : 175 mm, ⌀5 mm). Avec la mémoire, on part déjà devant.</p>
+      </div>
+      <div class="stars-cell"><div class="stars">★★★★★</div></div>
+    </div>
+
+    <div class="craft-row">
+      <div class="letter">T</div>
+      <div class="craft-body">
+        <h3>Test — teste &amp; améliore</h3>
+        <p class="what">Ne t'arrête pas à la 1ʳᵉ sortie. Raffine, compare, recommence.</p>
+        <p class="why"><b>Pourquoi 5★</b> — l'IA est un process, pas un one-shot. La valeur sort de l'itération, pas du premier jet.</p>
+      </div>
+      <div class="stars-cell"><div class="stars">★★★★★</div></div>
+    </div>
+  </section>
+
+  <!-- ============ PART 1 ============ -->
+  <section id="sec-fond" class="reveal" style="animation-delay:.06s">
+    <div class="sec-head"><span class="sec-num">02</span><h2>10 méthodes fondamentales</h2></div>
+    <p class="sec-desc">Le socle : reprendre le contrôle de la sortie. Du contrôle, pas encore de la puissance.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★<span class="off">★★</span></span><span class="tag cold">Souvent auto</span></div>
+        <div class="no">M1</div><h3>Chain-of-thought</h3>
+        <p class="what">« Raisonne étape par étape » : l'IA ralentit son raisonnement au lieu de sauter à la conclusion.</p>
+        <div class="ex">Évalue cette idée étape par étape : demande, concurrence, coût, scalabilité.</div>
+        <p class="why">Largement intégré sur les modèles récents. À forcer surtout sur les vrais problèmes complexes.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★★★</span><span class="tag hot">Ton levier</span></div>
+        <div class="no">M2</div><h3>Master prompt</h3>
+        <p class="what">Faire générer un prompt réutilisable parfait, plutôt que tout réécrire à chaque fois.</p>
+        <div class="ex">Crée un master prompt pour rédiger des scripts vidéo viraux.</div>
+        <p class="why">Pour toi : figer les bons prompts en <strong>skills versionnés</strong> (comme ton fact-checker). Un prompt → workflow → levier.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★★★</span><span class="tag hot">Cœur</span></div>
+        <div class="no">M3</div><h3>Dialogue itératif</h3>
+        <p class="what">Traiter l'IA comme une conversation : on n'accepte pas la 1ʳᵉ réponse, on la sculpte.</p>
+        <div class="ex">Plus court · plus émotionnel · ajoute une métaphore · plus percutant.</div>
+        <p class="why">La magie est dans la conversation <em>après</em> la première réponse. Sculpter, pas commander.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★★<span class="off">★</span></span><span class="tag warm">Très bon</span></div>
+        <div class="no">M4</div><h3>Few-shot par l'exemple</h3>
+        <p class="what">Montrer 2-3 exemples entrée→sortie plutôt que décrire. L'IA copie le motif.</p>
+        <div class="ex">Voici 2 exemples de mon style. Génère le suivant pareil.</div>
+        <p class="why">Idéal pour verrouiller ton ton et ton format en UX writing, sans longue consigne.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★<span class="off">★★★</span></span><span class="tag cold">Daté</span></div>
+        <div class="no">M5</div><h3>Délimiteurs</h3>
+        <p class="what">Encadrer le contenu (&lt;article&gt;…&lt;/article&gt;) pour séparer instruction et matière.</p>
+        <div class="ex">Résume le texte entre &lt;article&gt; et &lt;/article&gt;.</div>
+        <p class="why">Moins critique aujourd'hui. Reste utile sur gros docs, code et données.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★★★</span><span class="tag hot">Pour ton code</span></div>
+        <div class="no">M6</div><h3>Sortie structurée</h3>
+        <p class="what">Imposer le format machine : JSON, schéma, champs nommés. Pas juste lisible — utilisable.</p>
+        <div class="ex">Renvoie un JSON : { headline, bullets[], cta }.</div>
+        <p class="why">Directement consommable dans tes workflows et automations. Structure = contrôle.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★★★</span><span class="tag hot">Très rentable</span></div>
+        <div class="no">M7</div><h3>Décomposition de tâche</h3>
+        <p class="what">Casser un gros problème en étapes que l'IA exécute proprement une par une.</p>
+        <div class="ex">1. Plan · 2. Analyse marché · 3. Modèle éco · 4. Exécution.</div>
+        <p class="why">Penser en couches, pas en tâches. Tu raisonnes déjà comme ça en design.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★★<span class="off">★</span></span><span class="tag warm">Cadrage</span></div>
+        <div class="no">M8</div><h3>Injection de contraintes</h3>
+        <p class="what">Limiter volontairement : la contrainte force la créativité et la focalisation.</p>
+        <div class="ex">Explique avec seulement 1000 mots courants. · Idées sans tech, budget 50 €.</div>
+        <p class="why">Excellent pour cadrer un brief design. Les limites créent l'innovation.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★★<span class="off">★</span></span><span class="tag warm">Divergence</span></div>
+        <div class="no">M9</div><h3>Multi-versions</h3>
+        <p class="what">Forcer 10 variantes au lieu d'accepter la première (rarement la meilleure).</p>
+        <div class="ex">Donne-moi 10 versions différentes, du sûr au génial.</div>
+        <p class="why">Ton job : sélectionner, pas accepter. Parfait en divergence UX/copy. Le volume crée la qualité.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★★<span class="off">★</span></span><span class="tag warm">Anti-bruit</span></div>
+        <div class="no">M10</div><h3>Negative prompting</h3>
+        <p class="what">Dire aussi ce qu'il ne faut <em>pas</em> faire. On filtre la sortie, pas juste on la guide.</p>
+        <div class="ex">Idées petit-déj sain. Pas d'œufs, pas de smoothies, pas de laitage.</div>
+        <p class="why">Enlève le bruit, gagne en précision. Sous-utilisé et très rentable.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ PART 2 ============ -->
+  <section id="sec-adv" class="reveal" style="animation-delay:.06s">
+    <div class="sec-head"><span class="sec-num">03</span><h2>10 méthodes avancées</h2></div>
+    <p class="sec-desc">Le passage de l'outil au partenaire : penser plus profond, créer, raisonner avec l'IA.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★★<span class="off">★</span></span><span class="tag warm">Rentable</span></div>
+        <div class="no">A1</div><h3>Auto-critique (loop)</h3>
+        <p class="what">Faire critiquer puis réécrire sa propre réponse : l'IA devient son propre éditeur.</p>
+        <div class="ex">Critique ta réponse : biais, trous, logique. Puis réécris-la mieux.</div>
+        <p class="why">Toujours utile même si je m'auto-corrige déjà un peu. Du « assez bien » au « affûté ».</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★<span class="off">★★</span></span><span class="tag cold">Secondaire</span></div>
+        <div class="no">A2</div><h3>Style transfer</h3>
+        <p class="what">Même info, autre personnalité. Le contenu n'est pas que de l'info, c'est de la présentation.</p>
+        <div class="ex">Réécris ça dans le style de Malcolm Gladwell. · …comme un JT de 1950.</div>
+        <p class="why">Sympa pour le contenu, plus secondaire pour ton boulot produit.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★★<span class="off">★</span></span><span class="tag warm">Apprentissage</span></div>
+        <div class="no">A3</div><h3>Tuteur socratique</h3>
+        <p class="what">« Ne me donne pas la réponse, pose-moi des questions et guide-moi. »</p>
+        <div class="ex">Tu es mon tuteur. Guide-moi étape par étape, ne réponds pas à ma place.</div>
+        <p class="why">Excellent pour ton apprentissage en cours (CAD / 3D / Fusion). On apprend en raisonnant, pas en consommant.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★★<span class="off">★</span></span><span class="tag warm">Pour tes skills</span></div>
+        <div class="no">A4</div><h3>Reverse prompt eng.</h3>
+        <p class="what">Partir d'un output réussi et déduire le prompt qui le génère. Penser à l'envers.</p>
+        <div class="ex">Quel prompt produirait exactement ce résultat ?</div>
+        <p class="why">Aide à comprendre la structure et à construire tes propres skills/templates.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★★<span class="off">★</span></span><span class="tag warm">Pour ton code</span></div>
+        <div class="no">A5</div><h3>Code = partenaire</h3>
+        <p class="what">Coller du code/logique et demander une explication pas à pas, comme à un junior.</p>
+        <div class="ex">Explique ce code comme à un dev junior, étape par étape.</div>
+        <p class="why">Direct pour toi (React, DOM, scripts). L'IA devient un miroir de ta propre logique.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★<span class="off">★★</span></span><span class="tag cold">Vulgarisation</span></div>
+        <div class="no">A6</div><h3>Pensée analogique</h3>
+        <p class="what">Forcer la comparaison d'idées non liées : l'abstrait devient visuel et mémorable.</p>
+        <div class="ex">Explique la blockchain comme un système de bibliothèque publique.</div>
+        <p class="why">Utile pour vulgariser et communiquer. Le cerveau retient les comparaisons, pas les faits.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★★<span class="off">★</span></span><span class="tag warm">Ton sujet</span></div>
+        <div class="no">A7</div><h3>Data → narratif</h3>
+        <p class="what">Transformer des chiffres bruts en histoire : tendances, surprises, décisions.</p>
+        <div class="ex">Quelle est l'histoire derrière ces données ? Quel insight ressort ?</div>
+        <p class="why">Pile ton terrain : métriques UX, north star, restitution à des stakeholders. On agit sur des histoires, pas des tableaux.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★<span class="off">★★★</span></span><span class="tag cold">Niche</span></div>
+        <div class="no">A8</div><h3>World building interactif</h3>
+        <p class="what">Construire <em>avec</em> l'IA : elle te pose des questions et co-crée un univers.</p>
+        <div class="ex">Créons un monde fantasy. Pose-moi 10 questions sur la politique et la géo.</div>
+        <p class="why">Niche créative / jeu. Peu d'usage pro direct pour toi (sauf side-projects).</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★★<span class="off">★</span></span><span class="tag warm">Clarté</span></div>
+        <div class="no">A9</div><h3>Résumé récursif</h3>
+        <p class="what">Compresser par paliers jusqu'à l'essence : paragraphe → phrase → idée → mot.</p>
+        <div class="ex">Résumé détaillé → 1 paragraphe → 1 phrase → 1 mot.</div>
+        <p class="why">Très bon pour clarifier et prioriser. On extrait l'essence, pas l'information.</p>
+      </div>
+
+      <div class="card">
+        <div class="rate"><span class="stars">★★★<span class="off">★★</span></span><span class="tag cold">UX writing</span></div>
+        <div class="no">A10</div><h3>Test de résonance</h3>
+        <p class="what">Demander quelle émotion un texte va créer avant de publier, puis raffiner.</p>
+        <div class="ex">Quelle réaction émotionnelle ce texte crée chez le lecteur ?</div>
+        <p class="why">Utile pour ton UX writing et tes posts LinkedIn bilingues. On retient ce qu'on ressent.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <div class="closing reveal" style="animation-delay:.06s">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Comment je m'en sers avec Claude</h2></div>
+    <p class="tldr">L'IA n'est pas l'avantage : tout le monde y aura accès. <b>L'avantage, c'est comment tu penses quand tu l'utilises.</b></p>
+    <div class="howto">
+      <div>
+        <h4>Mes 3 réflexes</h4>
+        <p>Contexte avant tout (F) · itérer plutôt que one-shot (T) · décomposer les gros sujets (M7). Le reste est secondaire.</p>
+      </div>
+      <div>
+        <h4>Mon levier perso</h4>
+        <p>Figer mes prompts récurrents en <strong>skills versionnés</strong> (M2) et exiger des sorties structurées (M6) pour mes workflows.</p>
+      </div>
+      <div>
+        <h4>Ce qui reste à moi</h4>
+        <p>Le jugement, le goût UX, l'arbitrage produit. Claude sur l'exécution et la divergence ; la décision reste humaine.</p>
+      </div>
+      <div>
+        <h4>À ignorer</h4>
+        <p>Le motivationnel, l'assignation de rôle lourde (A) et les délimiteurs (M5) hors gros docs. Dépassés pour mon usage.</p>
+      </div>
+    </div>
+    <footer>
+      <span>Notes de pertinence = avis de Claude · à réviser</span>
+      <span><a href="https://www.linkedin.com/in/ben-calmejane/" target="_blank" rel="noopener" class="sig-link"><b style="color:var(--accent)">Benjamin Calméjane</b></a> · Juin 2026</span>
+    </footer>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  const root=document.documentElement;
+  const stored=localStorage.getItem('theme');
+  root.dataset.theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+  const btn=document.getElementById('themeToggle');
+  function render(){
+    const dark = root.dataset.theme==='dark';
+    btn.querySelector('.ico').textContent = dark ? '☀' : '☾';
+    btn.querySelector('.lbl').textContent = dark ? 'Light' : 'Dark';
+  }
+  render();
+  btn.addEventListener('click',()=>{
+    root.dataset.theme = root.dataset.theme==='dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', root.dataset.theme);
+    render();
+  });
+
+  // scrollspy : surligne la section active dans le sommaire
+  const links=[...document.querySelectorAll('.toc a')];
+  const map=new Map(links.map(a=>[a.getAttribute('href').slice(1), a]));
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const a=map.get(e.target.id); if(a) a.classList.add('active');
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px', threshold:0});
+  ['sec-craft','sec-fond','sec-adv'].forEach(id=>{
+    const el=document.getElementById(id); if(el) io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
