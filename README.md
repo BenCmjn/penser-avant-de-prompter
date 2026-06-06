@@ -10,7 +10,7 @@ Synthèse personnelle réalisée à partir d'une vidéo (« Forget Prompt Engine
 - **Dark mode** (persistant, respecte la préférence système).
 - Mini-sommaire ancré + navigation entre les sections.
 
-Ouvrir `fiche-craft-20-methodes-ia.html` dans un navigateur.
+Ouvrir `index.html` dans un navigateur.
 
 > L'audio source et sa transcription ne sont pas inclus dans ce dépôt (contenu tiers, non redistribué).
 
